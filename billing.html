@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuit Bill — Home Automation Billing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-mark">⌁</div>
+        <div>
+          <h1>Circuit Bill</h1>
+          <p>Home Automation — Billing Sheet</p>
+        </div>
+      </div>
+      <div class="bill-meta">
+        <div class="meta-field">
+          <label>Bill No.</label>
+          <input id="billNo" type="text" value="HA-0001">
+        </div>
+        <div class="meta-field">
+          <label>Date</label>
+          <input id="billDate" type="date">
+        </div>
+        <div class="meta-field">
+          <label>Customer</label>
+          <input id="customer" type="text" placeholder="Customer name">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="rate-strip">
+    <div class="chip">Purchase GST <input id="purchaseGstRate" type="number" value="18" step="0.5">%</div>
+    <div class="divider"></div>
+    <div class="chip">Margin on selling rate <input id="marginRate" type="number" value="35" step="0.5">%</div>
+    <div class="divider"></div>
+    <div class="chip">Selling GST <input id="sellingGstRate" type="number" value="18" step="0.5">%</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>Line Items</h2>
+        <div class="sub">Purchase GST is informational only · Selling Rate = Purchase Rate + margin → +GST = final selling rate</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Purchase Rate</th>
+            <th>Purchase GST</th>
+            <th>Rate + GST</th>
+            <th>Selling Rate</th>
+            <th>Selling GST</th>
+            <th>Final Selling Rate</th>
+            <th>Amount</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rowsBody"></tbody>
+      </table>
+    </div>
+    <div class="card-foot">
+      <button class="add-row-btn" onclick="addRow()">+ Add item</button>
+    </div>
+  </div>
+
+  <div class="totals">
+    <div class="cell">
+      <div class="label">Total Purchase Rate</div>
+      <div class="value" id="totPurchase">₹0.00</div>
+    </div>
+    <div class="cell">
+      <div class="label">Total Purchase GST</div>
+      <div class="value" id="totPurchaseGst">₹0.00</div>
+    </div>
+    <div class="cell">
+      <div class="label">Total Selling Rate</div>
+      <div class="value" id="totSelling">₹0.00</div>
+    </div>
+    <div class="cell">
+      <div class="label">Total Selling GST</div>
+      <div class="value" id="totSellingGst">₹0.00</div>
+    </div>
+    <div class="cell final">
+      <div class="label">Grand Total (Bill Amount)</div>
+      <div class="value" id="totFinal">₹0.00</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" onclick="window.print()">Print / Save PDF</button>
+    <button class="btn primary" onclick="newBill()">Start new bill</button>
+  </div>
+
+  <div class="legend">
+    Purchase GST = Purchase Rate × Purchase GST% &nbsp;·&nbsp; Selling Rate = Purchase Rate × (1 + Margin%) &nbsp;·&nbsp; Selling GST = Selling Rate × Selling GST% &nbsp;·&nbsp; Final Selling Rate = Selling Rate + Selling GST &nbsp;·&nbsp; Amount = (Final Selling Rate × Qty) + (Purchase GST × Qty) &nbsp;·&nbsp; Grand Total = Total Amount
+  </div>
+
+</div>
+
+<script src="./script.js"></script>>
+
+  </script>
+</body>
+</html>
